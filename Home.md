@@ -43,7 +43,7 @@ Random number generator to get 0 through 3
 After getting the randomness of the game figured out and having the buttons, LEDs, and buzzer working as hoped, the next step was starting to test out the game code with all of these elements combined.  Here is where I ran into some issues with the timing of the game.  I needed to continue the game without always stopping the code.  After some researching I started to utilize **"millis()"** in place of the **"delay()"**.  This allows the program to continue to run, but you can keep track of how long something has gone on for.  This allowed me to stop the game if the player hadn't pressed the button fast enough and also easily decrease the amount of time that the player has to hit the buttons each round they play.  This stage can be seen at the video https://youtube.com/shorts/HIULmS31DdA?feature=share.
 
 ### Added LCD
-The next addition of the game was an LCD to display the players score and what they messed up on to show them whether they were too slow or pressed the wrong button.  I used the I2C module so I could use less pins and simplify the design with the LCD and all of the other wiring.  I got most of the information on how to implement this from the video at https://www.youtube.com/watch?v=9Zb9Ywj-4Xg.  I also went ahead and added on another button and LED to the game which necessitated a larger breadboard to hold it all on along with adding in the needed code for another case, bringing it to 4 total, and altering the pseudo random number generation to be from 0 to 3.  Here is the video of these additions to the game https://youtu.be/8rEg1Guq_n4.
+The next addition of the game was an LCD to display the players score and what they messed up on to show them whether they were too slow or pressed the wrong button.  I used the I2C module so I could use less pins and simplify the design with the LCD and all of the other wiring.  I got most of the information on how to implement this from the video at https://www.youtube.com/watch?v=9Zb9Ywj-4Xg.  I also went ahead and added on another button and LED to the game which necessitated a larger breadboard to hold it all on along with adding in the needed code for another case, bringing it to 4 total, and altering the pseudo random number generation to be from 0 to 3.  Here is the video of these additions to the game https://youtu.be/8rEg1Guq_n4.  I believe this is also the step where I changed the difficulty of the game from being 4 hard coded steps of -0.2 seconds after every 3 rounds to be based on the count and how far the player had progressed.  This code is seen below in the "Increasing difficulty" code where I would take off 0.1 seconds every round the player progressed.
 
 Implementation of needed library
 <p align="center">
@@ -58,6 +58,15 @@ Use of lcd at start of code
 <img src="https://user-images.githubusercontent.com/95442814/235746870-0d47a113-4e6a-41a1-ad9a-e349c5e6b3e5.png" width="400" />
 </kbd>
 </p>
+
+Increasing difficulty
+<p align="center">
+<kbd>
+<img src="https://user-images.githubusercontent.com/95442814/235763795-d85ce136-0fca-4c9d-9a7c-ff155b750b0e.png" width="400" />
+</kbd>
+</p>
+
+
 
 ### Testing Extra Cases
 Since the game was pretty much working at this point I started to polish it up.  This is the step where I flushed out all of the button options that could happen such as two or more buttons at once or a wrong button pressed after the right button had been pressed.  The "Final implementation for wrong button pressed" code below covers the case where the incorrect button is pressed or any of the incorrect buttons are pressed along with the correct one.  Since it just ends the game, there is no need to take into account if  multiple wrong ones were also pressed in the case of the correct button not being pressed at all.  This leaves a little gap where the correct button can be pressed and then another incorrect button can then be pressed as previously mentioned.  I ultimately used the "Implementation for case of multiple buttons being pressed" code below as my fix to this.  It consists of a wait command of sorts where the rest of the time that the player has for the button the program is waiting for one of the wrong buttons to be pressed.  This stage can be seen from this video at https://youtube.com/shorts/2orHrKX2Fn4?feature=share.
