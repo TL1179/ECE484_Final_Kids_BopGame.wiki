@@ -26,14 +26,13 @@ https://docs.arduino.cc/built-in-examples/digital/toneMelody
 
 <kbd>
 Button Wiring:
-
 <img src="https://user-images.githubusercontent.com/95442814/234364837-7921bc37-367f-43ac-ac7a-7a3b5313efdb.png" width="400" />
 </kbd>
 
 
+
 <kbd>
 LED Wiring:
-
 <img src="https://user-images.githubusercontent.com/95442814/234364971-3cc362e5-d873-46de-9242-6d2011b09ce7.png" width="400" />
 </kbd>
 
