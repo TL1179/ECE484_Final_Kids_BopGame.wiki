@@ -58,10 +58,24 @@ Use of lcd at start of code
 </kbd>
 </p>
 
-
-
 ### Testing Extra Cases
-Flushed out all of the button options that could happen such as two buttons at once or wrong button pressed after right button.
+Since the game was pretty much working at this point I started to polish it up.  This is the step where I flushed out all of the button options that could happen such as two or more buttons at once or a wrong button pressed after right button had been pressed.  This stage can be seen from this video at https://youtube.com/shorts/2orHrKX2Fn4?feature=share.
+
+Implementation for case of multiple buttons being pressed
+<p align="center">
+<kbd>
+<img src="https://user-images.githubusercontent.com/95442814/235754606-581f81ef-3484-4ce1-afc0-77444d2cd811.png" width="400" />
+</kbd>
+</p>
+
+Final implementation for wrong button pressed
+<p align="center">
+<kbd>
+<img src="https://user-images.githubusercontent.com/95442814/235755688-84065c6c-9971-4417-ba9d-d8dfbd33e924.png" width="400" />
+</kbd>
+</p>
+
+
 
 ### Final Test of Game
 
