@@ -1,5 +1,11 @@
 Welcome to the ECE484_Final_Kids_BopGame wiki!
 
+**Report**
+--------------------------------------------
+
+
+
+
 
 **Power Improvements / Defensive Coding**
 --------------------------------------------
