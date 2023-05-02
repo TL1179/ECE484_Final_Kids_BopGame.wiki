@@ -104,7 +104,7 @@ Originally, I had just made four if statements to determine which of the four ch
 
 
 
-# **Reference links:**
+# **Reference links**
 LCD I2C information-
 https://www.youtube.com/watch?v=9Zb9Ywj-4Xg
 
