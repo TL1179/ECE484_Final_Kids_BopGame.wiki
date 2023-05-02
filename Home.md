@@ -42,7 +42,23 @@ Random number generator to get 0 through 3
 After getting the randomness of the game figured out and having the buttons, LEDs, and buzzer working as hoped, the next step was starting to test out the game code with all of these elements combined.  Here is where I ran into some issues with the timing of the game.  I needed to continue the game without always stopping the code.  After some researching I started to utilize **"millis()"** in place of the **"delay()"**.  This allows the program to continue to run, but you can keep track of how long something has gone on for.  This allowed me to stop the game if the player hadn't pressed the button fast enough and also easily decrease the amount of time that the player has to hit the buttons each round they play.  This stage can be seen at the video https://youtube.com/shorts/HIULmS31DdA?feature=share.
 
 ### Added LCD
-The next addition of the game was an LCD to display the players score and what they messed up on to show them whether they were too slow or pressed the wrong button.  I used the I2C module so I could use less pins and simplify the design with the LCD and all of the other wiring.  I got most of the information on how to implement this from the video at https://www.youtube.com/watch?v=9Zb9Ywj-4Xg.  
+The next addition of the game was an LCD to display the players score and what they messed up on to show them whether they were too slow or pressed the wrong button.  I used the I2C module so I could use less pins and simplify the design with the LCD and all of the other wiring.  I got most of the information on how to implement this from the video at https://www.youtube.com/watch?v=9Zb9Ywj-4Xg.  Here is the video of 
+
+Implementation of needed library
+<p align="center">
+<kbd>
+<img src="https://user-images.githubusercontent.com/95442814/235746804-a8515a44-3ce3-4ec0-ae4e-076560c7deee.png" width="400" />
+</kbd>
+</p>
+
+Use of lcd at start of code
+<p align="center">
+<kbd>
+<img src="https://user-images.githubusercontent.com/95442814/235746870-0d47a113-4e6a-41a1-ad9a-e349c5e6b3e5.png" width="400" />
+</kbd>
+</p>
+
+
 
 ### Testing Extra Cases
 Flushed out all of the button options that could happen such as two buttons at once or wrong button pressed after right button.
