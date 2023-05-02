@@ -2,7 +2,7 @@ Welcome to the ECE484_Final_Kids_BopGame wiki!
 
 **Report**
 --------------------------------------------
-To start the game design off I made a small version with 3 buttons, 3 different LEDs, each correlating to a button, and a buzzer.  
+To start the game design off I made a small version with 3 buttons, 3 different LEDs, each correlating to a button, and a buzzer as can be seen in the pictures below.
 
 The small testing board for functionality:
 <kbd>
@@ -16,6 +16,7 @@ The wiring to the Arduino Mega:
 <img src="https://user-images.githubusercontent.com/95442814/235728247-582a7abf-6503-4c61-8e45-b2cdb27b82fa.png" width="250" />
 </kbd>
 
+With this built, I tested each of the components to make sure that any problem I would run into would be code based and not due to faulty wiring or components.  Here is where I coded the initial button presses to start my code off as seen in the video at https://youtube.com/shorts/jSjRQ53slHg?feature=share.  I didn't worry about debouncing because the way I imagined the game it would just need to know when that initial press is.  This kind of gave me an issue figuring out how to make sure people wouldn't cheat later on though.  
 
 
 **Power Improvements / Defensive Coding**
