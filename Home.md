@@ -21,8 +21,9 @@ The wiring to the Arduino Mega:
 </p>
 
 With this built, I tested each of the components to make sure that any problem I would run into would be code based and not due to faulty wiring or components.  Here is where I coded the initial button presses to start my code off as seen in the video at https://youtube.com/shorts/jSjRQ53slHg?feature=share.  I didn't worry about debouncing because the way I imagined the game it would just need to know when that initial press is.  This kind of gave me an issue figuring out how to make sure people wouldn't cheat later on though.  
+
 ### Pseudo Random Numbers
-The next part of the code that was implemented was the random number generator since it is a game that randomly selects a command to have the player complete.  I accomplished this by utilizing the pseudo random number functionality that Arduino has built in to create a random number from a large span and then take the modulus of 4 from that number since there are 4 options to choose from being the case statements of 0 to 3.  The testing and functioning of this component of the game can be seen in the video at https://youtube.com/shorts/7ww2swm59FE?feature=share.  
+The next part of the code that was implemented was the random number generator since it is a game that randomly selects a command to have the player complete.  I accomplished this by utilizing the pseudo random number functionality that Arduino has built in to create a random number from a large span and then take the modulus of 3 from that number since there are 3 options to choose from being the case statements of 0 to 2.  The testing and functioning of this component of the game can be seen in the video at https://youtube.com/shorts/7ww2swm59FE?feature=share.  
 
 Seed code for initializing the random numbers
 <p align="center">
@@ -42,7 +43,7 @@ Random number generator to get 0 through 3
 After getting the randomness of the game figured out and having the buttons, LEDs, and buzzer working as hoped, the next step was starting to test out the game code with all of these elements combined.  Here is where I ran into some issues with the timing of the game.  I needed to continue the game without always stopping the code.  After some researching I started to utilize **"millis()"** in place of the **"delay()"**.  This allows the program to continue to run, but you can keep track of how long something has gone on for.  This allowed me to stop the game if the player hadn't pressed the button fast enough and also easily decrease the amount of time that the player has to hit the buttons each round they play.  This stage can be seen at the video https://youtube.com/shorts/HIULmS31DdA?feature=share.
 
 ### Added LCD
-The next addition of the game was an LCD to display the players score and what they messed up on to show them whether they were too slow or pressed the wrong button.  I used the I2C module so I could use less pins and simplify the design with the LCD and all of the other wiring.  I got most of the information on how to implement this from the video at https://www.youtube.com/watch?v=9Zb9Ywj-4Xg.  Here is the video of 
+The next addition of the game was an LCD to display the players score and what they messed up on to show them whether they were too slow or pressed the wrong button.  I used the I2C module so I could use less pins and simplify the design with the LCD and all of the other wiring.  I got most of the information on how to implement this from the video at https://www.youtube.com/watch?v=9Zb9Ywj-4Xg.  I also went ahead and added on another button and LED to the game which necessitated a larger breadboard to hold it all on along with adding in the needed code for another case, bringing it to 4 total, and altering the pseudo random number generation to be from 0 to 3.  Here is the video of these additions to the game https://youtu.be/8rEg1Guq_n4.
 
 Implementation of needed library
 <p align="center">
@@ -78,7 +79,8 @@ Final implementation for wrong button pressed
 
 
 ### Final Test of Game
-
+After all of the work getting the bugs out from timing issues, trying possible power improvements, 
+https://youtu.be/M6S1dbZLbiQ
 
 
 # **Power Improvements / Defensive Coding**
