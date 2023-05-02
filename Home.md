@@ -2,7 +2,7 @@ Welcome to the ECE484_Final_Kids_BopGame wiki!
 
 # **Report**
 ### Testing Design
-To start the game design off I made a small version with 3 buttons, 3 different LEDs, each correlating to a button, and a buzzer as can be seen in the pictures below.
+To start the game off I made a smaller version than I was planning to have with 3 buttons, 3 different LEDs, each correlating to a button, and a buzzer as can be seen in the pictures below.
 
 The small testing board for functionality:
 <p align="center">
@@ -20,7 +20,7 @@ The wiring to the Arduino Mega:
 </kbd>
 </p>
 
-With this built, I tested each of the components to make sure that any problem I would run into would be code based and not due to faulty wiring or components.  Here is where I coded the initial button presses to start my code off as seen in the video at https://youtube.com/shorts/jSjRQ53slHg?feature=share.  I didn't worry about debouncing because the way I imagined the game it would just need to know when that initial press is.  This kind of gave me an issue figuring out how to make sure people wouldn't cheat later on though.  
+With this built, I tested each of the components to make sure that any problem I would run into would be code based and not due to faulty wiring or components.  Here is where I coded the initial button presses to start my code off as seen in the video at https://youtube.com/shorts/jSjRQ53slHg?feature=share.  I didn't worry about debouncing because the way I imagined the game it would just need to know when that initial press is and if it was the correct button.  This kind of gave me an issue figuring out how to make sure people wouldn't cheat later on though.  
 
 ### Pseudo Random Numbers
 The next part of the code that was implemented was the random number generator since it is a game that randomly selects a command to have the player complete.  I accomplished this by utilizing the pseudo random number functionality that Arduino has built in to create a random number from a large span and then take the modulus of 3 from that number since there are 3 options to choose from being the case statements of 0 to 2.  The testing and functioning of this component of the game can be seen in the video at https://youtube.com/shorts/7ww2swm59FE?feature=share.  
@@ -60,7 +60,7 @@ Use of lcd at start of code
 </p>
 
 ### Testing Extra Cases
-Since the game was pretty much working at this point I started to polish it up.  This is the step where I flushed out all of the button options that could happen such as two or more buttons at once or a wrong button pressed after right button had been pressed.  This stage can be seen from this video at https://youtube.com/shorts/2orHrKX2Fn4?feature=share.
+Since the game was pretty much working at this point I started to polish it up.  This is the step where I flushed out all of the button options that could happen such as two or more buttons at once or a wrong button pressed after the right button had been pressed.  The "Final implementation for wrong button pressed" code below covers the case where the incorrect button is pressed or any of the incorrect buttons are pressed along with the correct one.  Since it just ends the game, there is no need to take into account if  multiple wrong ones were also pressed in the case of the correct button not being pressed at all.  This leaves a little gap where the correct button can be pressed and then another incorrect button can then be pressed as previously mentioned.  I ultimately used the "Implementation for case of multiple buttons being pressed" code below as my fix to this.  It consists of a wait command of sorts where the rest of the time that the player has for the button the program is waiting for one of the wrong buttons to be pressed.  This stage can be seen from this video at https://youtube.com/shorts/2orHrKX2Fn4?feature=share.
 
 Implementation for case of multiple buttons being pressed
 <p align="center">
@@ -79,8 +79,14 @@ Final implementation for wrong button pressed
 
 
 ### Final Test of Game
-After all of the work getting the bugs out from timing issues, trying possible power improvements, 
-https://youtu.be/M6S1dbZLbiQ
+After all of the work getting the bugs out from timing issues, trying possible power improvements, and adding on a 4th option and LCD I found an issue that I'm still not completely sure what was causing it.  After around 35 seconds of running without starting the game, so just on the "Press button to start" screen, I would go to start it and then it would immediately say that I had the 2 seconds to press the right button even though I never got time to do it.  I solved this issue by adding in the "Reset every 30 seconds" code below that would refresh the board, and so the **"millis()"** timer, since there was not way to reset it with a line of code because it just kept track of how long the program had been running.  I think if I could improve anything it would be finding a better way to fix this issue that I had with the timing being thrown off after setting idle for more than 35 seconds.  Here is where you can see the final test of the game in the video at https://youtu.be/M6S1dbZLbiQ.
+
+Reset every 30 seconds
+<p align="center">
+<kbd>
+<img src="https://user-images.githubusercontent.com/95442814/235762220-0c252cb8-8258-4ceb-9ee9-1f13fa9e65f4.png" width="400" />
+</kbd>
+</p>
 
 
 # **Power Improvements / Defensive Coding**
