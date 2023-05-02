@@ -2,8 +2,7 @@ Welcome to the ECE484_Final_Kids_BopGame wiki!
 
 **Report**
 --------------------------------------------
-
-
+To start the game design off I made a small version with 3 buttons, 3 different LEDs, each correlating to a button, and a buzzer.  
 
 
 
