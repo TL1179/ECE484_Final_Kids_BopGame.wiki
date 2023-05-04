@@ -98,6 +98,12 @@ Reset every 30 seconds
 </p>
 
 
+
+# **Final Demo**
+
+
+
+
 # **Power Improvements / Defensive Coding**
 Originally, I had just made four if statements to determine which of the four choices would be assigned for that turn of the game.  The power improvement made would be the implementation of case statements instead of the multiple if statements for the different modes that would be run depending on which pseudo random number was generated.  This would be slightly more efficient as all of the if statements wouldn't have to be read and instead only the one selected case statement would be run.  This makes it slightly faster, more efficient, and easier to read.
 
