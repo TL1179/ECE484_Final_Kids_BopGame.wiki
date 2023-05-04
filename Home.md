@@ -66,6 +66,23 @@ Increasing difficulty
 </kbd>
 </p>
 
+New wiring for larger breadboard
+<p align="center">
+<kbd>
+<img src="https://user-images.githubusercontent.com/95442814/236337764-d96e50b2-23a6-4239-b4ac-87cd1077691d.png" width="250" />
+<img src="https://user-images.githubusercontent.com/95442814/236337719-b9ec56b0-8715-4de1-a4ff-83a1cf7d1346.png" width="250" />
+</kbd>
+</p>
+
+I2C module for LCD
+<p align="center">
+<kbd>
+<img src="https://user-images.githubusercontent.com/95442814/236337343-47dedd95-ee93-4252-8ad6-a7661fc36a1d.png" width="250" />
+<img src="https://user-images.githubusercontent.com/95442814/236337550-7aa7a1cd-c059-4690-857d-a29fc0fea4a0.png" width="250" />
+</kbd>
+</p>
+
+
 
 
 ### Testing Extra Cases
@@ -100,7 +117,7 @@ Reset every 30 seconds
 
 
 # **Final Demo**
-
+https://youtu.be/5QrQaB3HNaU
 
 
 
